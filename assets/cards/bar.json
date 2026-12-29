@@ -1,0 +1,72 @@
+{
+ "type": "box",
+ "shell": false,
+ "padding": [
+  2,
+  2,
+  4,
+  2
+ ],
+ "let": {
+  "kind": "=config.kind ?? 'wash'",
+  "rem_id": "=kind == 'wash' ? 'sensor.maquina_de_lavar_remaining_time' : kind == 'dish' ? 'sensor.262040629801003739_bsh_common_option_remainingprogramtime' : ''",
+  "ini_id": "=kind == 'wash' ? 'sensor.maquina_de_lavar_initial_time' : ''",
+  "rem_raw": "=rem_id == '' ? null : state(rem_id)",
+  "ini_raw": "=ini_id == '' ? null : state(ini_id)",
+  "rl": "=len(rem_raw)",
+  "has_rem": "=rem_raw != null && contains(rem_raw, ':')",
+  "rh": "=has_rem ? num(slice(rem_raw, 0, rl - 6)) : 0",
+  "rm": "=has_rem ? num(slice(rem_raw, rl - 5, rl - 3)) : 0",
+  "rs": "=has_rem ? num(slice(rem_raw, rl - 2)) : 0",
+  "rem_s": "=rh * 3600 + rm * 60 + rs",
+  "il": "=len(ini_raw)",
+  "ih": "=ini_raw != null ? num(slice(ini_raw, 0, il - 6)) : 0",
+  "im": "=ini_raw != null ? num(slice(ini_raw, il - 5, il - 3)) : 0",
+  "is": "=ini_raw != null ? num(slice(ini_raw, il - 2)) : 0",
+  "ini_s": "=ih * 3600 + im * 60 + is",
+  "prog": "=kind == 'wash' && ini_s > 0 && has_rem ? clamp(1 - rem_s / ini_s, 0, 1) : 1",
+  "dur": "=has_rem && rem_s > 0 ? (rh > 0 ? str(rh) + 'h ' + pad(rm, 2) + 'm' : str(rm) + 'm') : ''",
+  "end_t": "=kind == 'wash' ? time(state('sensor.maquina_de_lavar_tempo_restante')) : ''",
+  "left": "=kind == 'dry' ? 'A secar' : kind == 'dish' ? 'A lavar' : dur != '' ? 'Falta ' + dur : 'A lavar'",
+  "right": "=kind == 'wash' ? (end_t != '' ? 'termina ' + end_t : '') : kind == 'dish' && dur != '' ? 'faltam ' + dur : ''"
+ },
+ "child": {
+  "type": "column",
+  "gap": 4,
+  "children": [
+   {
+    "type": "row",
+    "justify": "between",
+    "gap": 8,
+    "children": [
+     {
+      "type": "text",
+      "text": "=left",
+      "size": "=size.state",
+      "weight": "semibold",
+      "color": "=skin.text",
+      "max_lines": 1
+     },
+     {
+      "type": "text",
+      "text": "=right",
+      "size": "=size.state - 2",
+      "weight": "medium",
+      "color": "=skin.muted",
+      "max_lines": 1,
+      "align": "end"
+     }
+    ]
+   },
+   {
+    "type": "progress",
+    "value": "=prog",
+    "height": 9,
+    "radius": 999,
+    "color": "#3b82f6",
+    "track": "=alpha('#3b82f6', 0.15)",
+    "animate": 300
+   }
+  ]
+ }
+}

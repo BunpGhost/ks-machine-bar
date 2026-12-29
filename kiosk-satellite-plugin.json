@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "ks-machine-bar",
+  "name": "Machine bar card",
+  "version": "0.1.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.3",
+  "description": "A slim progress bar for a washing machine, tumble dryer or dishwasher: a percent bar from the cycle time sensors or an activity bar, drawn like the navbar-lite machines card.",
+  "author": "BunpGhost",
+  "license": "MIT",
+  "capabilities": [
+    "dashboard.card"
+  ],
+  "settings": [],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "bar",
+        "name": "Machine bar",
+        "description": "Progress bar with a label on the left and one on the right.",
+        "icon": "mdi:progress-clock",
+        "group": "information",
+        "template": "cards/bar.json",
+        "size": {
+          "columns": 4,
+          "rows": 1
+        },
+        "settings": [
+          {
+            "key": "kind",
+            "type": "select",
+            "name": "Machine",
+            "default": "wash",
+            "options": [
+              {
+                "value": "wash",
+                "label": "Washing machine"
+              },
+              {
+                "value": "dry",
+                "label": "Tumble dryer"
+              },
+              {
+                "value": "dish",
+                "label": "Dishwasher"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
