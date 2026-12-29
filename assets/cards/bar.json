@@ -45,7 +45,9 @@
       "size": "=size.state",
       "weight": "semibold",
       "color": "=skin.text",
-      "max_lines": 1
+      "max_lines": 1,
+      "align": "start",
+      "flex": 1
      },
      {
       "type": "text",
@@ -61,7 +63,7 @@
    {
     "type": "progress",
     "value": "=prog",
-    "height": 9,
+    "height": 8,
     "radius": 999,
     "color": "#3b82f6",
     "track": "=alpha('#3b82f6', 0.15)",

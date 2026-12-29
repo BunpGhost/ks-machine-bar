@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "ks-machine-bar",
   "name": "Machine bar card",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
   "description": "A slim progress bar for a washing machine, tumble dryer or dishwasher: a percent bar from the cycle time sensors or an activity bar, drawn like the navbar-lite machines card.",

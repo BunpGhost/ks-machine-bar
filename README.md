@@ -23,3 +23,10 @@ Then add a **Machine bar** card on a native dashboard and pick the machine.
 - Dishwasher: `sensor.262040629801003739_bsh_common_option_remainingprogramtime`
 
 The card only draws; hide it with the dashboard's Visibility settings while the machine is off.
+
+## Install from the built package
+
+The plugin has no code: the package is the manifest, the license and the card template. To install it
+without a release, use **Developer Tools > Install from ZIP** in Plugin Manager and pick
+`dist/ks-machine-bar-0.1.1.zip`. The release workflow (`.github/workflows/release.yml`, not committed)
+builds the same package with the Kiosk Satellite SDK.
